@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sleepy Orbit: grow a garden, hatch aliens, wake a tiny planet</title>
+<meta name="claude:search" content="Landing page of Sleepy Orbit, a cozy 3D farming game set on a tiny sleeping planet. Looping films of the real game show planting, waking the planet, twelve aliens to click, hatching, a night garden and visiting friends. Soft lilac sky, in English and Portuguese.">
 <meta name="description" content="A cozy 3D game about a garden on a tiny sleeping planet. Eggs take real hours to hatch, nothing ever dies, and a friend can help. Coming to Steam for US$9.99.">
 <meta property="og:title" content="Sleepy Orbit">
 <meta property="og:description" content="Grow a garden. Hatch aliens. Wake a tiny planet.">
@@ -16,142 +17,221 @@
 <link rel="canonical" href="https://eduardotai.github.io/sleepy-orbit/">
 <meta name="theme-color" content="#b9a3e3">
 <link rel="icon" href="img/icon.png">
+<link rel="preload" as="image" href="vid/hero.webp" media="(min-width:821px)">
+<link rel="preload" as="image" href="vid/phone.webp" media="(max-width:820px)">
 <style>
 @font-face{font-family:Baloo;src:url(fonts/Baloo2.ttf);font-weight:400 800;font-display:swap}
 @font-face{font-family:Nunito;src:url(fonts/Nunito.ttf);font-weight:200 1000;font-display:swap}
-:root{--ink:#2e2557;--soft:#5b4f84;--page:#fbf6ff;--panel:#eee5f9;--star:#ffc94d;--leaf:#1f7359;--line:#d8caee;--card:#fff}
-@media (prefers-color-scheme:dark){:root{--ink:#f4edff;--soft:#c8bce6;--page:#1d1642;--panel:#2a2058;--leaf:#8fe3b0;--line:#43367a;--card:#33276a}}
-:root[data-theme=light]{--ink:#2e2557;--soft:#5b4f84;--page:#fbf6ff;--panel:#eee5f9;--leaf:#1f7359;--line:#d8caee;--card:#fff}
-:root[data-theme=dark]{--ink:#f4edff;--soft:#c8bce6;--page:#1d1642;--panel:#2a2058;--leaf:#8fe3b0;--line:#43367a;--card:#33276a}
-*{box-sizing:border-box}
-body{margin:0;background:var(--page);color:var(--ink);font:600 1.125rem/1.6 Nunito,system-ui,sans-serif}
-h1,h2,h3{font-family:Baloo,Nunito,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
-h2{font-size:clamp(2rem,4.6vw,3.3rem);font-weight:800}
-p{margin:0;max-width:60ch}
-img{display:block;max-width:100%}
-.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+:root{color-scheme:light;--ink:#2e2557;--soft:#5b4f84;--page:#fbf6ff;--panel:#e9ddf8;--star:#ffc94d;--leaf:#1f7359;--line:#d3c3ec;--card:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--ink:#f4edff;--soft:#c8bce6;--page:#1d1642;--panel:#2a2058;--leaf:#8fe3b0;--line:#43367a;--card:#33276a}}
+:root[data-theme=dark]{color-scheme:dark;--ink:#f4edff;--soft:#c8bce6;--page:#1d1642;--panel:#2a2058;--leaf:#8fe3b0;--line:#43367a;--card:#33276a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--page);color:var(--ink);font:600 1.0625rem/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Baloo,Nunito,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(2.1rem,4.6vw,3.25rem);font-weight:800;letter-spacing:-.01em}
+p{margin:0;max-width:56ch;text-wrap:pretty}
+img,video{display:block;max-width:100%}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:4px solid var(--star);outline-offset:3px}
 
-.hero{position:relative;min-height:min(92vh,820px);display:grid;align-items:center;overflow:hidden;background:#bda8e6 url(img/hero.webp) 72% 40%/cover}
-.hero .wrap{position:relative;padding-block:90px 60px}
-.hero .copy{max-width:500px}
-h1{font-size:clamp(4rem,10.5vw,8rem);font-weight:800;line-height:.78;color:#fff3d0;paint-order:stroke fill;-webkit-text-stroke:.16em #35296b;filter:drop-shadow(0 .07em 0 #35296b66)}
-h1 b{display:block;color:var(--star);font-weight:800}
-.hero p{margin-top:1.5em;color:#2e2557;font-size:1.3rem;font-weight:700;line-height:1.45}
-.buy{display:inline-block;margin-top:26px;padding:15px 24px 17px;border-radius:18px;background:var(--star);color:#2e2557;font:700 1.2rem Baloo;border-bottom:5px solid #cf9d2c}
-.lang{position:absolute;top:18px;right:20px;z-index:2;display:flex;background:#fbf6ffee;border-radius:14px;padding:4px}
-.lang button{border:0;background:none;color:#2e2557;min-width:48px;min-height:40px;border-radius:11px;font-weight:800}
-.lang button[aria-pressed=true]{background:#d3efe0}
+/* top bar */
+.bar{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,box-shadow .3s}
+.bar .wrap{display:flex;align-items:center;gap:10px;min-height:64px}
+.bar .home{display:flex;align-items:center;gap:10px;font:800 1.25rem Baloo;color:inherit;text-decoration:none;margin-right:auto;opacity:0;visibility:hidden;transition:opacity .3s}
+.bar .home img{width:38px}
+.bar.solid{background:color-mix(in srgb,var(--page) 94%,transparent);box-shadow:0 1px 0 var(--line)}
+.bar.solid .home{opacity:1;visibility:visible}
+.pill{display:flex;background:#fbf6ff;color:#2e2557;border-radius:15px;padding:3px}
+.pill button{border:0;background:none;min-width:44px;min-height:44px;border-radius:12px;font-weight:800}
+.pill button[aria-pressed=true]{background:#cfeedd}
+#calm{display:grid;place-items:center;width:44px}
+#calm svg{width:18px;height:18px;fill:currentColor}
+#calm .go,.still #calm .stop{display:none}.still #calm .go{display:block}
 
-section{padding-block:clamp(64px,9vw,120px)}
-.wake{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,5vw,72px);align-items:center}
-.stack{position:relative;aspect-ratio:1100/900;border-radius:34px;overflow:hidden}
-.stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
-.stack img.on{opacity:1}
-.wake p{margin-top:18px;color:var(--soft)}
-.dial{margin-top:32px}
-.dial output{display:block;font:700 1.55rem Baloo;color:var(--leaf);min-height:1.6em}
-.dial small{display:block;font-size:1rem;color:var(--soft);min-height:3.2em;line-height:1.5}
-input[type=range]{width:100%;height:44px;accent-color:#2f9a77;cursor:grab}
+/* hero */
+.hero{position:relative;height:min(100svh,940px);min-height:620px;display:grid;align-items:center;overflow:hidden;background:#bda8e6}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 40%}
+.hero .wrap{position:relative}
+.hero .copy{max-width:520px;padding-bottom:40px}
+h1{font-size:clamp(4rem,10vw,8.4rem);font-weight:800;line-height:.78;color:#fff3d0;paint-order:stroke fill;-webkit-text-stroke:.16em #35296b}
+h1 span{display:block;white-space:nowrap}
+h1 span+span{color:var(--star)}
+h1 i{display:inline-block;font-style:normal;paint-order:stroke fill;animation:nod 5s ease-in-out infinite;animation-delay:calc(var(--i)*.14s)}
+@keyframes nod{0%,60%,100%{transform:none}15%{transform:translateY(-.07em) rotate(-2deg)}30%{transform:translateY(.02em) rotate(1.5deg)}}
+.hero p{margin-top:1.7em;color:#2e2557;font-size:1.25rem;font-weight:700;line-height:1.45;max-width:30ch}
+.act{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}
+.buy{padding:13px 22px 14px;border-radius:18px;background:var(--star);color:#2e2557;font:700 1.15rem/1.3 Baloo;border-bottom:5px solid #cf9d2c}
+.more{display:inline-flex;align-items:center;min-height:52px;padding:4px 18px;border-radius:18px;background:#fbf6ff;color:#2e2557;font:700 1.1rem Baloo;text-decoration:none;transition:transform .2s}
+.more:hover{transform:translateY(-3px)}
 
-.aliens{background:var(--panel)}
-.aliens .top{display:flex;flex-wrap:wrap;gap:18px 60px;align-items:end;justify-content:space-between}
-.aliens .top p{max-width:46ch;color:var(--soft)}
-.crowd{display:grid;grid-template-columns:repeat(6,1fr);gap:6px 10px;margin-top:40px}
-.crowd button{border:0;background:none;padding:6px 0 10px;border-radius:26px;transition:transform .25s,background .2s}
-.crowd img{width:100%;height:auto;transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+/* the edge of the next planet rises between sections */
+.hill{position:relative}
+.hill::before{content:"";position:absolute;z-index:2;left:50%;bottom:calc(100% - 1px);width:max(100%,900px);translate:-50% 0;height:clamp(28px,5vw,72px);background:var(--ground);clip-path:ellipse(56% 100% at 50% 100%)}
+section{position:relative;padding-block:clamp(64px,8vw,116px);--ground:var(--page);background:var(--ground)}
+
+.film{position:relative;border-radius:30px;overflow:hidden;background:#bda8e6;box-shadow:0 24px 60px -18px #2e255766}
+.film video{width:100%;height:auto}
+
+/* tending */
+.tend{padding-top:clamp(28px,4vw,56px)}
+.tend .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 60px;align-items:end;margin-bottom:22px}
+.tend .top p{color:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;margin:0 0 18px;padding:0}
+.steps button{width:100%;text-align:left;border:0;background:none;padding:12px 2px;font:700 1.35rem/1.2 Baloo;color:var(--soft)}
+.track{display:block;height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-bottom:10px}
+.track i{display:block;height:100%;width:100%;border-radius:9px;background:var(--star);transform:scaleX(0);transform-origin:0 0}
+.steps button.on{color:var(--ink)}
+
+/* waking */
+.wake{--ground:#c9b2ea;color:#2e2557}
+.wake .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(28px,5vw,72px);align-items:center}
+.wake p{margin-top:16px;color:#43376f}
+.dial{list-style:none;margin:28px 0 0;padding:0}
+.dial button{width:100%;text-align:left;border:0;background:none;padding:9px 0;color:#55478a;display:block}
+.dial b{font:700 1.4rem/1.2 Baloo;display:block}
+.dial button.on{color:#2e2557}
+.dial small{display:grid;grid-template-rows:0fr;font-size:1rem;line-height:1.45;transition:grid-template-rows .4s}
+.dial small span{overflow:hidden}
+.dial .on small{grid-template-rows:1fr}
+.dial .track{background:#ffffff73;height:6px;margin:0 0 8px}.dial .track i{background:#2e2557}
+
+/* aliens */
+.aliens{--ground:var(--panel)}
+.meet{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,60px);align-items:center;margin-top:34px}
+.star{position:relative;text-align:center}
+.star .pet{position:relative;border:0;background:none;padding:0;display:block;width:min(380px,100%);margin-inline:auto;border-radius:50%}
+.star .pet::before{content:"";position:absolute;inset:14% 8% -4%;border-radius:50%;background:radial-gradient(circle at 36% 26%,#c5f3cf,#7fd8a8 62%,#5dbd95)}
+.star .pet img{position:relative;width:100%;height:auto;aspect-ratio:1;transition:transform .15s}
+.star .pet:active img{transform:scale(1.06,.92)}
+.star strong{display:block;margin-top:30px;font:800 2.1rem/1.1 Baloo}
+.star em{font-style:normal;color:var(--leaf);font-weight:800}
+.star p{color:var(--soft);margin:8px auto 0;max-width:40ch;min-height:4.8em}
+.heart{position:absolute;left:50%;top:38%;width:30px;fill:#ff7fa5;pointer-events:none;animation:rise 1.1s ease-out forwards}
+@keyframes rise{from{transform:translate(-50%,0) scale(.3);opacity:1}to{transform:translate(calc(-50% + var(--x)),-190px) rotate(var(--r)) scale(1.1);opacity:0}}
+.crowd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.crowd button{border:0;background:none;padding:4px 0 10px;border-radius:26px;transition:background .2s}
+.crowd img{width:100%;height:auto;aspect-ratio:1;transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
 .crowd span{font:700 1.1rem Baloo}
-.crowd button:hover img{transform:translateY(-9px) rotate(-3deg)}
+.crowd button:hover img{transform:scale(1.1)}
 .crowd button[aria-pressed=true]{background:var(--card)}
-.bio{margin-top:26px;padding:22px 28px;border-radius:26px;background:var(--card);min-height:112px}
-.bio strong{font:800 1.5rem Baloo}
-.bio em{font-style:normal;color:var(--leaf);margin-left:12px}
-.bio p{color:var(--soft)}
 
-.ring{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
-.ring img{border-radius:26px;box-shadow:0 20px 50px #2e255740}
-.ring p,.two p{color:var(--soft);margin-top:18px}
-.sum{margin-top:26px;font:700 1.15rem/1.5 Baloo;border-top:3px dotted var(--line);padding-top:20px}
-.sum b{color:var(--leaf);font-size:1.7rem}
+/* pod */
+.pod .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.pod p,.two p{color:var(--soft);margin-top:16px}
+.pod .sum{margin-top:26px;font:700 1.15rem/1.4 Baloo;color:var(--ink)}
+.sum b{display:block;color:var(--leaf);font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.1;font-weight:800}
 
-.night{position:relative;color:#fff;background:#3a2c78 url(img/s_night.webp) 50% 30%/cover;min-height:660px;display:grid;align-items:end;padding:0}
-.night::before{content:"";position:absolute;inset:0;background:linear-gradient(#1d164200 25%,#1d1642e8 80%)}
-.night .wrap{position:relative;padding-block:60px}
-.night p{margin-top:14px;font-size:1.2rem;max-width:56ch}
+/* night */
+.night{--ground:#4d4193;color:#fff;min-height:min(100svh,860px);display:grid;align-items:end;padding:0;overflow:clip;overflow-clip-margin:80px}
+.night>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.night::after{content:"";position:absolute;inset:0;background:linear-gradient(#4d4193,#4d419300 14%,#1d164200 30%,#1d1642f0 82%)}
+.night .wrap{position:relative;z-index:1;padding-block:60px clamp(80px,9vw,120px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px 60px;align-items:end}
+.night p{margin-top:14px;font-size:1.125rem}
+.grow{background:#fbf6ff;color:#2e2557;border-radius:24px;padding:18px 22px 20px}
+.grow b{display:block;font:700 1.3rem/1.25 Baloo}
+.grow p{margin:4px 0 12px;font-size:1rem;color:#5b4f84}
+.grow .track{margin:0;height:12px;background:#ddd0f1}.grow .track i{background:#2f9a77}
 
-.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px)}
-.two img{border-radius:26px;margin-bottom:26px;aspect-ratio:16/10;object-fit:cover;width:100%}
-.two h2{font-size:clamp(1.7rem,3vw,2.4rem)}
+.two .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,5vw,64px)}
+.two h2{font-size:clamp(1.8rem,3.2vw,2.5rem);margin-top:26px}
 
-.facts{padding-top:0}
-dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 48px;margin:0}
-dl div{border-top:3px dotted var(--line);padding:18px 0 22px}
-dt{color:var(--soft);font-size:1rem}
-dd{margin:0;font:700 1.3rem/1.3 Baloo}
-footer{padding:36px 0 60px;color:var(--soft);font-size:1rem}
-footer .wrap{display:flex;gap:18px;align-items:center}
-footer img{width:52px}
+.facts{--ground:var(--panel)}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 48px;margin:0}
+dt{color:var(--soft)}
+dd{margin:0;font:700 1.45rem/1.25 Baloo}
+footer{background:var(--panel);padding:0 0 60px;color:var(--soft);font-size:1rem}
+footer .wrap{display:flex;gap:18px;align-items:center;border-top:3px dotted var(--line);padding-top:30px}
+footer img{width:52px;flex:none}
+main{overflow-x:clip}
+
+/* pictures drift a little against the page while scrolling */
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+ .film{animation:drift linear both;animation-timeline:view()}
+ @keyframes drift{from{transform:translateY(34px) rotate(.5deg)}50%{transform:none}to{transform:translateY(-20px)}}
+}}
 @media (max-width:820px){
- .hero{align-items:start;background-image:linear-gradient(#c3aee8 38%,#c3aee800 58%),url(img/hero.webp);background-position:0 0,79% 100%;background-size:100% 100%,auto 64%;background-repeat:no-repeat;background-color:#c3aee8;min-height:960px}
- .hero .wrap{padding-top:84px}
- .wake,.ring,.two{grid-template-columns:1fr}
- .crowd{grid-template-columns:repeat(3,1fr)}
+ .hero{align-items:start;min-height:680px;height:min(100svh,900px)}
+ .hero video{object-position:50% 100%}
+ .hero .wrap{padding-top:72px}
+ .night::after{background:linear-gradient(#4d4193,#4d419300 14%,#1d1642e6 58%,#1d1642f5)}
+ h1{font-size:clamp(3.6rem,19vw,6rem)}
+ .hero p{margin-top:1.1em;font-size:1.08rem;max-width:34ch}
+ .act{margin-top:14px}.more{display:none}
+ .tend .top,.wake .wrap,.meet,.pod .wrap,.night .wrap,.two .wrap{grid-template-columns:minmax(0,1fr)}
+ .wake .film{order:-1}
+ .steps button{font-size:1.1rem}
+ .star .pet{width:min(260px,80%)}
+ .star p{min-height:0}
+ dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+ dd{font-size:1.2rem}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:460px){.crowd{grid-template-columns:repeat(3,minmax(0,1fr))}.film{border-radius:22px}}
+.still *,.still *::before{animation:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="pt" aria-pressed="false">PT</button></div>
+<div class="bar" id="bar"><div class="wrap">
+<a class="home" href="#top"><img src="img/icon.png" alt="">Sleepy Orbit</a>
+<div class="pill"><button id="calm" aria-pressed="false" aria-label="Pause all motion"><svg class="stop" viewBox="0 0 18 18" aria-hidden="true"><rect x="3" y="2" width="4" height="14" rx="1.5"/><rect x="11" y="2" width="4" height="14" rx="1.5"/></svg><svg class="go" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 3.2c0-1 1-1.6 1.900-1.100l9 5.800c.8.500.8 1.700 0 2.200l-9 5.800C5 16.400 4 15.800 4 14.800z"/></svg></button></div>
+<div class="pill" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="pt" aria-pressed="false">PT</button></div>
+</div></div>
 
-<header class="hero"><div class="wrap"><div class="copy">
-<h1>Sleepy <b>Orbit</b></h1>
+<header class="hero" id="top"><video id="hero" loop muted playsinline preload="none" aria-label="The awake planet swaying slowly, with a garden, aliens and forests"></video>
+<div class="wrap"><div class="copy">
+<h1 aria-label="Sleepy Orbit"><span aria-hidden="true">Sleepy</span><span aria-hidden="true">Orbit</span></h1>
 <p data-pt="Você pousou em um planetinha que não quer acordar. Plante um jardim, choque aliens que são metade planta e veja o que acontece.">You landed on a tiny planet that will not wake up. Plant a garden, hatch aliens that are half vegetable, and see what happens.</p>
-<span class="buy" data-pt="Em breve na Steam por US$ 9,99">Coming to Steam for US$9.99</span>
+<div class="act"><span class="buy" data-pt="Em breve na Steam por US$ 9,99">Coming to Steam for US$9.99</span><a class="more" href="#play" data-pt="Veja o jogo">See it played</a></div>
 </div></div></header>
 
 <main>
-<section><div class="wrap wake">
-<div>
-<h2 data-pt="Acorde o planeta, um pouquinho por vez">Wake the planet, a little at a time</h2>
-<p data-pt="Transforme parte da colheita em biomassa e o planeta responde. Arraste para ver.">Turn part of your harvest into biomass and the planet answers. Drag to see it.</p>
-<div class="dial"><output id="sn" for="stage"></output><small id="sd"></small>
-<input id="stage" type="range" min="0" max="4" step="1" value="0" aria-label="Planet stage"></div>
-</div>
-<div class="stack" id="stack">
-<img class="on" src="img/st0.webp" alt="The planet asleep: bare lilac ground around a small garden"><img src="img/st1.webp" alt="Grass covers the planet"><img src="img/st2.webp" alt="Ponds appear"><img src="img/st3.webp" alt="Clouds and mushrooms appear"><img src="img/st4.webp" alt="The planet opens its eyes, surrounded by forest">
-</div>
+<section class="tend hill" id="play"><div class="wrap">
+<div class="top"><h2 data-pt="Um arrasto cuida da fileira toda">One drag tends the whole row</h2>
+<p data-pt="A mão esperta sabe o que cada canteiro precisa. Passe por cima e ela colhe, planta ou rega.">The smart hand knows what each patch needs. Sweep across and it harvests, plants or waters.</p></div>
+<ol class="steps" id="steps"><li><button><span class="track"><i></i></span><span data-pt="Colha">Harvest</span></button></li><li><button><span class="track"><i></i></span><span data-pt="Plante">Plant</span></button></li><li><button><span class="track"><i></i></span><span data-pt="Regue">Water</span></button></li></ol>
+<div class="film"><video data-v="tend" loop muted playsinline preload="none" poster="vid/tend.webp" width="1280" height="720" aria-label="A pointer sweeps across garden patches, harvesting, planting and watering"></video></div>
 </div></section>
 
-<section class="aliens"><div class="wrap">
-<div class="top"><h2 data-pt="Doze vizinhos para conhecer">Twelve neighbours to meet</h2>
-<p data-pt="Alguns nascem do seu jardim. Outros respondem a um sinal. Todos trabalham, cochilam e gostam de carinho.">Some grow out of your garden. Others answer a signal. All of them work, nap and like to be cuddled.</p></div>
+<section class="wake hill"><div class="wrap">
+<div><h2 data-pt="Acorde o planeta, um pouquinho por vez">Wake the planet, a little at a time</h2>
+<p data-pt="Transforme parte da colheita em biomassa e o planeta responde.">Turn part of your harvest into biomass and the planet answers.</p>
+<ol class="dial" id="dial"></ol></div>
+<div class="film"><video data-v="wake" loop muted playsinline preload="none" poster="vid/wake.webp" width="900" height="736" aria-label="The bare lilac planet turns green, gains ponds and clouds, then opens its eyes"></video></div>
+</div></section>
+
+<section class="aliens hill"><div class="wrap">
+<h2 data-pt="Doze vizinhos para conhecer">Twelve neighbours to meet</h2>
+<div class="meet">
+<div class="star" id="star"><button class="pet" id="pet"><img id="face" alt="" width="300" height="300"></button><div aria-live="polite"><strong id="an"></strong><em id="ah"></em><p id="ab"></p></div></div>
 <div class="crowd" id="crowd"></div>
-<div class="bio" id="bio" aria-live="polite"></div>
-</div></section>
+</div></div></section>
 
-<section><div class="wrap ring">
-<img src="img/s_pod.webp" alt="The incubation pod with crops planted around it and the chances for each baby" loading="lazy">
+<section class="pod hill"><div class="wrap">
+<div class="film"><video data-v="pod" loop id="podv" muted playsinline preload="none" poster="vid/pod.webp" width="1280" height="720" aria-label="The incubation pod shows the odds, then an egg cracks and a Gingeroo hatches"></video></div>
 <div><h2 data-pt="O canteiro decide quem nasce">The flower bed decides who hatches</h2>
 <p data-pt="Escolha dois pais e plante a fruta favorita de cada um em volta da cápsula. O jogo mostra as chances exatas antes de você começar.">Pick two parents and plant each one's favourite crop around the pod. The game shows you the exact odds before you start.</p>
-<p class="sum" data-pt="6 melões lunares + 6 pimentas estrela<br><b>70% de chance de Gingeroo</b>">6 moon melons + 6 star chilies<br><b>70% chance of a Gingeroo</b></p></div>
+<p class="sum" data-pt="6 melões lunares + 6 pimentas estrela<b>70% de chance de Gingeroo</b>">6 moon melons + 6 star chilies<b>70% chance of a Gingeroo</b></p></div>
 </div></section>
 
-<section class="night"><div class="wrap">
+<section class="night hill"><video data-v="night" loop muted playsinline preload="none" poster="vid/night.webp" width="1600" height="900" aria-label="The garden at night, with lamps glowing and aliens strolling"></video>
+<div class="wrap"><div>
 <h2 data-pt="Feche o jogo. Está tudo bem.">Close the game. It's fine.</h2>
-<p data-pt="Ovos levam de 3 a 24 horas de verdade, e as plantas continuam crescendo enquanto você dorme. Nada apodrece. Ninguém passa fome, foge ou fica triste com você.">Eggs take 3 to 24 real hours, and crops keep growing while you sleep. Nothing rots. Nobody starves, runs away or gets sad at you.</p>
+<p data-pt="Ovos levam de 3 a 24 horas de verdade, e as plantas continuam crescendo enquanto você dorme. Nada apodrece. Ninguém passa fome, foge ou fica triste com você.">Eggs take 3 to 24 real hours, and crops keep growing while you sleep. Nothing rots. Nobody starves, runs away or gets sad at you.</p></div>
+<div class="grow"><b id="gt"></b><p id="gs"></p><span class="track"><i id="gb"></i></span></div>
 </div></section>
 
-<section><div class="wrap two">
-<div><img src="img/s_tuca.webp" alt="Tuca, a warm planet with palm trees and Brazilian fruit" loading="lazy">
+<section class="two hill"><div class="wrap">
+<div><div class="film"><video data-v="tuca" loop muted playsinline preload="none" poster="vid/tuca.webp" width="1280" height="720" aria-label="Tuca, a warm planet with palm trees and Brazilian fruit"></video></div>
 <h2 data-pt="O segundo planeta tem cheiro de caju">The second planet smells of cashew</h2>
 <p data-pt="Voe até Tuca, onde crescem luas de caju, orbes de maracujá, guaraná que olha de volta e jabuticaba.">Fly to Tuca, where cashew moons, passion orbs, jabuticaba and guarana that looks back at you grow.</p></div>
-<div><img src="img/s_rows.webp" alt="Rows of nebula fruit and glow ginger with aliens at work" loading="lazy">
+<div><div class="film"><video data-v="friend" loop muted playsinline preload="none" poster="vid/friend.webp" width="1280" height="720" aria-label="A visiting friend named Ana floats along the rows and harvests them"></video></div>
 <h2 data-pt="Traga um amigo">Bring a friend</h2>
 <p data-pt="Uma pessoa visita o planeta da outra para plantar, colher e decorar junto. Quem recebe escolhe o que a visita pode fazer, e a visita leva o XP para casa.">One of you visits the other's planet to plant, harvest and decorate together. The host chooses what a guest may do, and the guest takes the XP home.</p></div>
 </div></section>
 
-<section class="facts"><div class="wrap"><dl>
+<section class="facts hill"><div class="wrap"><dl>
 <div><dt data-pt="Preço">Price</dt><dd data-pt="US$ 9,99, uma vez só">US$9.99, once</dd></div>
 <div><dt data-pt="Microtransações">Microtransactions</dt><dd data-pt="Nenhuma">None</dd></div>
 <div><dt data-pt="Jogadores">Players</dt><dd data-pt="1, ou 2 em co-op">1, or 2 in co-op</dd></div>
@@ -160,23 +240,100 @@ footer img{width:52px}
 <div><dt data-pt="Conforto">Comfort</dt><dd data-pt="Texto maior, menos movimento, teclas livres">Larger text, less motion, free key choice</dd></div>
 </dl></div></section>
 </main>
-<footer><div class="wrap"><img src="img/icon.png" alt=""><p data-pt="Sleepy Orbit está em desenvolvimento. Todas as imagens são do próprio jogo. Feito com a ajuda de IA.">Sleepy Orbit is in development. Every picture on this page comes from the game itself. Made with the help of AI.</p></div></footer>
+<footer><div class="wrap"><img src="img/icon.png" alt=""><p data-pt="Sleepy Orbit está em desenvolvimento. Todos os vídeos e imagens são do próprio jogo. Feito com a ajuda de IA.">Sleepy Orbit is in development. Every film and picture on this page comes from the game itself. Made with the help of AI.</p></div></footer>
 
 <script>
+{
 const stages={en:[["Asleep","Lilac dust, a rocket and you."],["Soil","Grass spreads and passing ships start to order food."],["Water","Ponds fill up. The signal beacon can reach deep space."],["Sky","Clouds, rain and mushrooms the size of a chair."],["Life","Forests, small animals and two very large eyes."]],
 pt:[["Dormindo","Poeira lilás, um foguete e você."],["Solo","A grama se espalha e naves de passagem começam a pedir comida."],["Água","Os lagos enchem. O farol de sinais alcança o espaço profundo."],["Céu","Nuvens, chuva e cogumelos do tamanho de uma cadeira."],["Vida","Florestas, bichinhos e dois olhos bem grandes."]]};
 const aliens=[["Melomo","3 h","Naps for a living. Rolls downhill in its sleep and wakes up somewhere better.","Cochila profissionalmente. Rola ladeira abaixo dormindo e acorda em um lugar melhor."],["Chilix","3 h","Sneezes sparks when happy. Is almost always happy.","Espirra faíscas quando está feliz. Está quase sempre feliz."],["Fizzle","3 h","Full of bubbles. One good hiccup and it leaves the ground.","Cheio de bolhas. Um bom soluço e ele sai do chão."],["Cocomet","6 h","Hides in its shell to surprise you. Forgets it has a glowing tail.","Se esconde na casca para dar susto. Esquece que tem uma cauda brilhante."],["Gingeroo","8 h","Hops everywhere, even when standing still would be faster.","Vai pulando a todo lugar, mesmo quando ficar parado seria mais rápido."],["Cajuzin","16 h","Wears its best hat upside down and starts a dance wherever it goes.","Usa seu melhor chapéu de cabeça para baixo e puxa uma dança por onde passa."],["Cragling","4 h","A shy crystal crab. Polishes its shell when it thinks nobody is watching.","Um caranguejo de cristal tímido. Lustra a carapaça quando acha que ninguém está olhando."],["Wobblet","6 h","There is a tiny galaxy inside. It would rather talk about yours.","Tem uma galáxia minúscula lá dentro. Prefere falar da sua."],["Boltz","8 h","An old garden robot. Its manual says 'do not hug'. It ignores the manual.","Um velho robô de jardim. O manual diz 'não abraçar'. Ele ignora o manual."],["Lumi","8 h","Living light. Dims politely at bedtime.","Luz viva. Diminui o brilho com educação na hora de dormir."],["Nebulon","12 h","Knows exactly which side is its best side. All of them.","Sabe exatamente qual é o seu melhor lado. Todos."],["Jabutiko","24 h","A legendary tortoise with a berry-covered shell. Very old, very kind, very slow.","Um jabuti lendário com casco de jabuticabas. Muito velho, muito gentil, muito lento."]];
-let lang="en",pick=0;const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],root=document.documentElement;
+const less=matchMedia("(prefers-reduced-motion: reduce)"),narrow=matchMedia("(max-width:820px)");
+let lang="en",pick=0,still=less.matches;
+const pt=()=>lang=="pt";
+
+// the title nods off letter by letter
+all("h1 span").forEach((w,j)=>w.innerHTML=[...w.textContent].map((c,i)=>`<i style="--i:${i+j*3}">${c}</i>`).join(""));
 all("[data-pt]").forEach(e=>e.dataset.en=e.innerHTML);
-aliens.forEach((a,i)=>{const b=document.createElement("button");b.innerHTML=`<img src="img/${a[0].toLowerCase()}.webp" alt="" width="512" height="512"><span>${a[0]}</span>`;b.onclick=()=>{pick=i;draw()};$("#crowd").append(b)});
-function draw(){const n=+$("#stage").value,s=stages[lang][n],a=aliens[pick];
-$("#sn").textContent=s[0];$("#sd").textContent=s[1];$("#stage").setAttribute("aria-valuetext",s[0]);
-all("#stack img").forEach((m,i)=>m.classList.toggle("on",i<=n));
-all("#crowd button").forEach((b,i)=>b.setAttribute("aria-pressed",i==pick));
-$("#bio").innerHTML=`<strong>${a[0]}</strong><em>${lang=="pt"?"choca em":"hatches in"} ${a[1]}</em><p>${a[lang=="pt"?3:2]}</p>`}
-function say(l){lang=l;document.documentElement.lang=l=="pt"?"pt-BR":"en";all("[data-pt]").forEach(e=>e.innerHTML=e.dataset[l]);all(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==l));draw()}
-$("#stage").oninput=draw;all(".lang button").forEach(b=>b.onclick=()=>say(b.dataset.l));
+
+// films load and play only while they are on screen
+const seen=new Set();
+function play(v){
+  if(still||document.hidden||!seen.has(v)){v.pause();return}
+  const src="vid/"+v.dataset.v+".mp4";
+  if(v.getAttribute("src")!=src)v.src=src;
+  v.play().catch(()=>{});
+}
+function film(v,name){v.dataset.v=name;v.poster="vid/"+name+".webp";if(v.hasAttribute("src")){v.removeAttribute("src");v.load()}play(v)}
+const eye=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?seen.add(e.target):seen.delete(e.target);play(e.target)}),{rootMargin:"120px 0px"});
+const hero=$("#hero"),frame=()=>film(hero,narrow.matches?"phone":"hero");
+frame();narrow.onchange=frame;
+all("video").forEach(v=>eye.observe(v));
+document.onvisibilitychange=()=>all("video").forEach(play);
+
+// films with chapters: a bar fills under each one, and a click jumps there
+const tend=$("[data-v=tend]"),wake=$("[data-v=wake]");
+$("#dial").innerHTML=stages.en.map(()=>'<li><button><span class="track"><i></i></span><b></b><small><span></span></small></button></li>').join("");
+function chapters(v,box,cuts){
+  const bs=[...box.querySelectorAll("button")];
+  const show=()=>{const t=v.currentTime;bs.forEach((b,i)=>{const p=Math.min(1,Math.max(0,(t-cuts[i])/(cuts[i+1]-cuts[i])));
+    b.firstChild.firstChild.style.transform="scaleX("+p+")";
+    const on=t>=cuts[i]&&t<cuts[i+1];b.classList.toggle("on",on);b.setAttribute("aria-current",on)})};
+  const go=i=>{if(!v.hasAttribute("src"))v.src="vid/"+v.dataset.v+".mp4";
+    // with motion off, show how the chapter ends instead of playing it
+    const to=still?cuts[i+1]-.1:cuts[i]+.02,set=()=>{v.currentTime=to;show()};v.readyState?set():(v.preload="auto",v.addEventListener("loadedmetadata",set,{once:true}))};
+  bs.forEach((b,i)=>b.onclick=()=>go(i));
+  const tick=()=>{if(!v.paused)show();requestAnimationFrame(tick)};tick();show();
+}
+chapters(tend,$("#steps"),[0,3.7,7.3,10.9]);
+chapters(wake,$("#dial"),[0,3.53,8.57,13.6,18.63,26.17]);
+
+// aliens
+const pic=i=>"img/"+aliens[i][0].toLowerCase()+(still?".webp":"_move.webp");
+const crowd=$("#crowd");
+crowd.innerHTML=aliens.map(a=>`<button><img alt="" width="300" height="300" loading="lazy"><span>${a[0]}</span></button>`).join("");
+[...crowd.children].forEach((b,i)=>b.onclick=()=>{pick=i;draw();hearts(3)});
+function hearts(n){if(still)return;for(let i=0;i<n;i++){const h=document.createElementNS("http://www.w3.org/2000/svg","svg");h.setAttribute("viewBox","0 0 24 22");h.setAttribute("class","heart");h.innerHTML='<path d="M12 21C5 15.500 1 11.500 1 7a5.700 5.700 0 0 1 11-2.300A5.700 5.700 0 0 1 23 7c0 4.500-4 8.500-11 14z"/>';
+  h.style.setProperty("--x",(Math.random()*200-100)+"px");h.style.setProperty("--r",(Math.random()*60-30)+"deg");h.style.animationDelay=i*70+"ms";h.onanimationend=()=>h.remove();$("#star").append(h)}}
+$("#pet").onclick=()=>hearts(6);
+
+function draw(){
+  const a=aliens[pick];
+  $("#an").textContent=a[0];$("#ah").textContent=(pt()?"choca em ":"hatches in ")+a[1];$("#ab").textContent=a[pt()?3:2];
+  $("#pet").setAttribute("aria-label",(pt()?"Fazer carinho em ":"Cuddle ")+a[0]);
+  $("#face").src=pic(pick);
+  [...crowd.children].forEach((b,i)=>{b.setAttribute("aria-pressed",i==pick);const m=b.firstChild,u=pic(i);if(m.getAttribute("src")!=u)m.src=u});
+  [...$("#dial").children].forEach((l,i)=>{l.querySelector("b").textContent=stages[lang][i][0];l.querySelector("small span").textContent=stages[lang][i][1]});
+}
+
+// a radish takes two minutes in the game, and on this page
+const began=performance.now(),need=120;
+function radish(){
+  const s=Math.min(need,(performance.now()-began)/1000),left=Math.ceil(need-s),t=Math.floor(left/60)+":"+String(left%60).padStart(2,"0");
+  $("#gb").style.transform="scaleX("+s/need+")";
+  $("#gt").textContent=left?(pt()?"Seu rabanete fica pronto em "+t:"Your radish is ready in "+t):(pt()?"Seu rabanete está pronto":"Your radish is ready");
+  $("#gs").textContent=left?(pt()?"Ele começou a crescer quando você abriu esta página.":"It started growing when you opened this page."):(pt()?"Sem pressa. Ele espera por você.":"No hurry. It will wait for you.");
+}
+setInterval(radish,1000);
+
+function say(l){
+  lang=l;root.lang=pt()?"pt-BR":"en";
+  all("[data-pt]").forEach(e=>e.innerHTML=e.dataset[l]);
+  all("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==l));
+  film($("#podv"),pt()?"pod_pt":"pod");calm();draw();radish();
+}
+function calm(){
+  root.classList.toggle("still",still);
+  $("#calm").setAttribute("aria-label",still?(pt()?"Ligar as animações":"Play motion"):(pt()?"Pausar as animações":"Pause all motion"));
+  $("#calm").removeAttribute("aria-pressed");
+  all("video").forEach(play);
+}
+$("#calm").onclick=()=>{still=!still;calm();draw()};
+less.onchange=()=>{still=less.matches;calm();draw()};
+all("[data-l]").forEach(b=>b.onclick=()=>say(b.dataset.l));
+const bar=()=>$("#bar").classList.toggle("solid",scrollY>innerHeight*.6);addEventListener("scroll",bar,{passive:true});bar();
 say((navigator.language||"").startsWith("pt")?"pt":"en");
+}
 </script>
 </body>
 </html>
